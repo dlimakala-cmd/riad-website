@@ -78,20 +78,15 @@ nav {
     inset: 0;
     background-size: cover;
     background-position: center;
-    filter: brightness(0.85) contrast(1.05); /* إضاءة أوضح باش يبان المنظر */
+    filter: none; /* حيدنا نقص الإضاءة باش تبان الصورة بألوانها الطبيعية */
     transform: scale(1);
-    transform-origin: center center;
-    will-change: transform;
+    transform-origin: center 55%;
+    will-change: transform, opacity;
     z-index: 1;
 }
 
-/* تدرج مظلم فقط فالجنب اليسار وتحت باش تبان الكتابة ويصفى المنظر فاليمين */
 .overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(11, 11, 11, 0.82) 0%, rgba(11, 11, 11, 0.35) 45%, rgba(11, 11, 11, 0) 100%),
-                linear-gradient(0deg, rgba(11, 11, 11, 0.65) 0%, rgba(11, 11, 11, 0) 40%);
-    z-index: 2;
+    display: none; /* حيدنا الظل الكحل كامل */
 }
 
 .content {
@@ -100,6 +95,7 @@ nav {
     text-align: left;
     max-width: 520px;
     padding: 0 0 11vh 6%;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
 .subtitle {
