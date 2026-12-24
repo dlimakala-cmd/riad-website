@@ -16,7 +16,7 @@
             <a href="#slide2">Entrance</a>
             <a href="#slide3">Salon</a>
         </div>
-        <a href="#slide3" class="btn-book">Book a Stay</a>
+       <a href="#booking" class="btn-book">Book a Stay</a>
     </nav>
 
     <main class="scroller-container">
@@ -54,6 +54,61 @@
             </div>
         </section>
     </main>
+    </main>
+
+    <section class="booking-section" id="booking">
+        <div class="booking-inner">
+            <p class="subtitle">Reservations</p>
+            <h2 class="title">Book Your Stay</h2>
+            <p class="desc">Private courtyard suites, airport transfers, and evening dinners by reservation in the heart of Marrakech.</p>
+
+            <div class="booking-info">
+                <div class="info-card">
+                    <span>Address</span>
+                    <p>Derb Sidi Ahmed, Medina, Marrakech</p>
+                </div>
+                <div class="info-card">
+                    <span>Phone / WhatsApp</span>
+                    <p><a href="tel:+212524000000">+212 5 24 00 00 00</a></p>
+                </div>
+                <div class="info-card">
+                    <span>Email</span>
+                    <p><a href="mailto:reservations@riadbe.example">reservations@riadbe.example</a></p>
+                </div>
+                <div class="info-card">
+                    <span>Check-in / Check-out</span>
+                    <p>15:00 — 12:00</p>
+                </div>
+            </div>
+
+            <form class="booking-form" onsubmit="event.preventDefault(); document.getElementById('booking-status').textContent = 'Request prepared — connect WhatsApp or Formspree to send live inquiries.';">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-row">
+                    <input type="date" name="checkin" required>
+                    <input type="date" name="checkout" required>
+                    <select name="guests">
+                        <option value="2 Guests">2 Guests</option>
+                        <option value="4 Guests">4 Guests</option>
+                        <option value="Private Riad">Private Riad</option>
+                    </select>
+                </div>
+                <textarea name="notes" rows="3" placeholder="Suite preference, transfer, or special requests..."></textarea>
+                <div class="booking-actions">
+                    <button type="submit" class="btn-book">Request Reservation</button>
+                    <a class="btn-whatsapp" href="https://wa.me/212524000000?text=Hello%20Riad%20BE%2C%20I%20would%20like%20to%20book%20a%20stay." target="_blank" rel="noopener">Book via WhatsApp</a>
+                </div>
+                <p id="booking-status" class="booking-status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <span>RIAD BE MARRAKECH</span>
+        <span>© 2026 All rights reserved</span>
+    </footer>
 
     <!-- GSAP + ScrollTrigger + Lenis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
