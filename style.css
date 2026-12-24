@@ -154,3 +154,22 @@ nav {
         padding: 0 24px 12vh 24px;
     }
 }
+.slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.82) contrast(1.06);
+    transform: scale(0.94);
+    transform-origin: center center;
+    will-change: transform;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.45) 48%, rgba(11, 11, 11, 0.08) 100%),
+                linear-gradient(0deg, rgba(11, 11, 11, 0.72) 0%, rgba(11, 11, 11, 0) 42%);
+    z-index: 2;
+}
