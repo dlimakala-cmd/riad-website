@@ -1,6 +1,6 @@
 // Smooth Scroll (Lenis)
 const lenis = new Lenis({
-    duration: 1.2,
+    duration: 1.3,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
 });
 
@@ -10,39 +10,34 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// GSAP ScrollTrigger
+// GSAP ScrollTrigger — Cinematic Scroll-Driven Zoom
 gsap.registerPlugin(ScrollTrigger);
 
-gsap.utils.toArray('.slide').forEach((slide, i, all) => {
+gsap.utils.toArray('.slide').forEach((slide) => {
     const bg = slide.querySelector('.slide-bg');
     const content = slide.querySelector('.content');
 
-    gsap.fromTo(bg,
-        { y: 0, scale: 1.05 },
-        {
-            y: i === all.length - 1 ? 0 : 60,
-            scale: 1.15,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: slide,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true
-            }
+    // تثبيت الشريحة (pin) وزووم تدريجي سينمائي على الصورة مع السكرول
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: slide,
+            start: 'top top',
+            end: '+=100%',
+            scrub: true,
+            pin: true,
+            anticipatePin: 1
         }
+    });
+
+    tl.fromTo(bg,
+        { scale: 1 },
+        { scale: 1.28, ease: 'none' },
+        0
     );
 
-    gsap.fromTo(content,
-        { opacity: 0, y: 50 },
-        {
-            opacity: 1,
-            y: 0,
-            scrollTrigger: {
-                trigger: slide,
-                start: 'top 65%',
-                end: 'top 25%',
-                scrub: 1
-            }
-        }
+    tl.fromTo(content,
+        { opacity: 0.15, y: 35 },
+        { opacity: 1, y: 0, ease: 'power1.out' },
+        0
     );
 });
